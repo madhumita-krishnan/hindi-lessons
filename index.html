@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hindi lessons</title>
+<meta name="claude:search" content="A Hindi grammar course for English speakers, written only in English letters (transliterated Hindi). It has 40 separate lessons in 6 units, three a week, plus a page on the letters and writing and a masculine or feminine word game, each with conjugation tables laid out in pronoun boxes and example sentences. Looks like a blue and white language textbook with a contents page. Also called a Hindi study plan, workbook or verb conjugation guide.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hindi">
+<meta name="theme-color" content="#3a62ab">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10141c);--ink:light-dark(#16191f,#eceff5);--mute:light-dark(#5c6370,#a3abba);--line:light-dark(#cfd6e3,#333c4d);--hi:light-dark(#3a62ab,#8fb2f2);--band:light-dark(#3a62ab,#1d3563)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+header,main{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+header>*,main>*{max-width:860px;margin-inline:auto}
+header{background:var(--band);color:#fff}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:800;margin-block:0 10px;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;font-weight:800;margin-block:40px 8px}
+p{margin-block:0 14px}
+main>p{margin-inline:auto;max-width:860px}
+table+p,.scroll+p{margin-top:22px}
+i{font-style:normal;font-weight:600;color:var(--hi)}
+header i{color:#fff}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav a{display:flex;align-items:center;min-height:44px;font-weight:600}
+table{border-collapse:collapse;width:100%}
+caption{text-align:start;font-weight:600;padding-block:22px 8px}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:15px}
+.scroll{overflow-x:auto}
+.box td{width:50%;padding:10px 14px}
+.box small{display:block;font-size:14px;color:var(--mute)}
+.box div{display:flex;gap:10px;align-items:baseline}
+.box abbr{flex:none;font-size:14px;color:var(--mute);text-decoration:none;min-width:1em}
+header .box td{border-color:#ffffff66}header .box small,header caption{color:#ffffffd9}
+ol{list-style:none;margin-block:0;padding:0}
+li a{display:grid;grid-template-columns:2em minmax(0,1fr) minmax(0,1.2fr) auto;gap:4px 12px;padding-block:10px;border-top:1px solid var(--line);text-decoration:none;align-items:baseline;min-height:44px}
+li a:hover b{text-decoration:underline}
+li span{color:var(--mute);font-size:15px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:600px){li a{grid-template-columns:2em minmax(0,1fr) auto}li i{grid-column:2;grid-row:2}th,td{padding:7px 8px}.box td{padding:8px 9px}.box div{gap:5px}table{font-size:15.5px}}
+.sum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:22px;font-size:clamp(40px,9vw,92px);line-height:1.35;font-weight:600}
+.sum div{text-align:center}.sum small,.let small{display:block;font-size:16px;line-height:1.3;font-weight:400}
+.sum>span{font-size:.5em}
+.let{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));padding:0 1px 1px 0}
+.let div{border:1px solid var(--line);margin:0 -1px -1px 0;padding:8px 12px 12px}
+.let b{font-size:44px;line-height:1.45;font-weight:600;color:var(--hi);margin-right:12px}
+.let strong{font-size:20px;font-weight:600}
+.let small{font-size:14.5px;color:var(--mute)}
+.hi{font-size:28px;line-height:1.5;font-weight:600;color:var(--hi)}
+.all .hi{white-space:nowrap}
+.all td,.all th{text-align:center;padding:4px 8px;min-width:58px}
+.all td small{display:block;font-size:13.5px;line-height:1.2;color:var(--mute)}
+.all :is(th,td):first-child{position:sticky;left:0;background:var(--bg)}
+@media(max-width:600px){.let{grid-template-columns:repeat(2,minmax(0,1fr))}.hi{font-size:24px}}
+main>h2:first-child{margin-top:0}
+#vow td:last-child{white-space:nowrap}
+.game{max-width:560px;text-align:center}
+.gs{color:var(--mute);font-size:15px}
+.gw{font-size:clamp(44px,11vw,68px);font-weight:800;line-height:1.1;color:var(--hi);margin:28px 0 0}
+.ge{color:var(--mute);font-size:20px}
+.gb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-block:22px}
+button{font:inherit;font-weight:600;min-height:56px;border-radius:12px;border:2px solid var(--hi);background:transparent;color:var(--ink);cursor:pointer}
+button:disabled{cursor:default;opacity:.55}button.on{background:var(--hi);color:var(--bg);opacity:1}
+#gn{width:100%;background:var(--hi);color:var(--bg)}
+#gr{min-height:5em}
+@media(hover:none),(pointer:coarse){.kb{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="letters"><header><nav><a href="#contents">All lessons</a></nav>
+<h1>Letters and writing</h1>
+<p>A consonant already has a short “a” inside it. Add a vowel sign and that “a” is replaced.</p>
+<div class="sum"><div>क<small>ka</small></div><span>+</span><div>ी<small>ee</small></div><span>=</span><div>की<small>kee</small></div></div>
+</header><main>
+<h2>Vowels</h2>
+<p>Each vowel has two shapes. The full letter is used at the start of a word or after another vowel. The sign is used on a consonant. In the lessons, a long vowel at the end of a word is written with one letter, so की is <i>ki</i> there and पानी is <i>paani</i>.</p>
+<div class="scroll"><table id="vow"><thead><tr><th>Letter</th><th>English</th><th>Say it like</th><th>Sign on क</th></tr></thead></table></div>
+
+<h2>Consonants</h2>
+<p>The English shows each one with its built-in “a”, like the u in cup. An <i>h</i> after a letter means a puff of air. A capital <i>T</i>, <i>D</i>, <i>N</i> or <i>R</i> means curl your tongue back to the roof of your mouth. The lessons write both kinds in small letters.</p>
+<div class="let" id="con"></div>
+
+<h2>Consonants with a dot</h2>
+<p>A dot underneath changes the sound. ड़ and ढ़ are very common. The others come from Persian, Arabic and English words, and people often skip the dot when writing.</p>
+<div class="let" id="dot"></div>
+
+<h2>Where each vowel sign goes</h2>
+<p>Write the consonant first, then the sign. The one to watch is ि, which is written before the letter but said after it.</p>
+<div class="scroll"><table id="where"><thead><tr><th>Where</th><th>Signs</th><th>On म</th><th>English</th></tr></thead></table></div>
+
+<h2>Every consonant with every vowel</h2>
+<p>Read across a row out loud. Only रु (ru) and रू (roo) have an unusual shape, with the sign tucked into the side of the letter.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Consonant and vowel chart"><table class="all" id="all"></table></div>
+
+<h2>Joining two consonants</h2>
+<p>When there is no vowel between two consonants, they join. Most letters lose their upright line and lean on the next one. The sign ् means “no vowel here”.</p>
+<div class="scroll"><table id="join"><thead><tr><th>Parts</th><th>Joined</th><th>English</th><th>In a word</th></tr></thead></table></div>
+
+<h2>Reading whole words</h2>
+<p>The “a” at the end of a word is silent, so घर is <i>ghar</i>, not ghara.</p>
+<div class="scroll"><table id="word"><thead><tr><th>Word</th><th>Built from</th><th>English letters</th><th>Meaning</th></tr></thead></table></div>
+<footer><nav><a href="#contents">All lessons</a></nav></footer></main></template>
+<script>
+{
+/* ---------- table builders ---------- */
+// Box order: I, tu, he/she | we, tum, aap, they
+const WHO=['I','you (very close)','he / she','we','you (casual)','you (formal)','they'];
+const S=['main','tu','vo','ham','tum','aap','vo'];
+const KO=['mujhe','tujhe','usko','hamein','tumhein','aapko','unko'];
+const NE=['maine','toone','usne','hamne','tumne','aapne','unhonne'];
+const SE=['mujhse','tujhse','usse','hamse','tumse','aapse','unse'];
+const KE=['mere','tere','uske','hamaare','tumhaare','aapke','unke'];
+const HAI=['hoon','hai','hai','hain','ho','hain','hain'];
+const sp=(a,b)=>[a,a,a,b,b,b,b];
+const THA=sp('tha','the'),THI=sp('thi','theen');
+const HOGA=['hoonga','hoga','hoga','honge','hoge','honge','honge'],HOGI=['hoongi','hogi','hogi','hongi','hogi','hongi','hongi'];
+const fut=s=>[s+'oonga',s+'ega',s+'ega',s+'enge',s+'oge',s+'enge',s+'enge'];
+const futF=s=>[s+'oongi',s+'egi',s+'egi',s+'engi',s+'ogi',s+'engi',s+'engi'];
+const JA=['jaaoonga','jaayega','jaayega','jaayenge','jaaoge','jaayenge','jaayenge'],JAF=['jaaoongi','jaayegi','jaayegi','jaayengi','jaaogi','jaayengi','jaayengi'];
+// join words into the 7 forms; an array gives one word per box
+const z=(...a)=>S.map((_,k)=>a.map(p=>Array.isArray(p)?p[k]:p).filter(Boolean).join(' '));
+const mf=(m,f)=>[['m',m],['f',f]];
+const cell=(k,L,r='')=>`<td${r}><small>${WHO[k]}</small>${L.filter((x,i)=>!i||x[1][k]!=L[0][1][k]).map(([l,f])=>`<div>${l?`<abbr${l=='m'?' title="masculine"':l=='f'?' title="feminine"':''}>${l}</abbr>`:''}<i>${f[k]}</i></div>`).join('')}</td>`;
+const G=(cap,L)=>{if(!Array.isArray(L[0]))L=[['',L]];return `<table class="box"><caption>${cap}</caption><tr>${cell(0,L)}${cell(3,L)}</tr><tr>${cell(1,L,' rowspan="2"')}${cell(4,L)}</tr><tr>${cell(5,L)}</tr><tr>${cell(2,L)}${cell(6,L)}</tr></table>`};
+// plain table; columns listed in h come out blue (Hindi)
+const T=(cap,head,rows,h=[0])=>`<div class="scroll"><table><caption>${cap}</caption><thead><tr>${head.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead>${rows.map(r=>`<tr>${r.map((c,k)=>`<td>${h.includes(k)?`<i>${c}</i>`:c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const P=t=>`<p>${t}</p>`;
+const X=rows=>T('In a sentence',['Hindi','English'],rows);
+
+/* ---------- lessons: [English title, Hindi pattern, content] ---------- */
+const UNITS=[
+['Basics',[
+['Pronouns','main, tum, aap, vo',
+ P('These boxes are the shape of nearly every table in the course. One person sits on the left, more than one on the right. <i>tum</i> and <i>aap</i> sit on the right because they take the plural verb, even when you are talking to one person.')+
+ G('Who is who',S)+
+ P('Hindi has one word, <i>vo</i>, for he, she, it and they. The verb shows which one you mean, and the verb also shows gender. That is why later tables have an <b>m</b> line for men and an <b>f</b> line for women in every box, including “I”. Use the line that matches the person doing the action. A mixed group uses <b>m</b>.')+
+ T('Three ways to say you',['Hindi','Use it with'],[['tu','A partner, a very close friend, a small child, God. It sounds rude to anyone else.'],['tum','Friends, siblings, people your age or younger.'],['aap','Elders, strangers, anyone at work. When unsure, use this one.']])+
+ T('Other words you will hear',['Hindi','English'],[['ye','this one, he, she or they, when the person is right here'],['vo log','they, said clearly as “those people”'],['ve','they, in books and formal writing']])],
+['To be (I am)','main hoon',
+ P('This small verb, <i>hona</i>, is worth memorising first. It is added to the end of many later tables.')+
+ G('<i>hona</i>, to be. I am, you are, he is',z(S,HAI))+
+ X([['main theek hoon','I am fine'],['tum kahaan ho?','Where are you?'],['vo ghar par hai','He is at home, or she is at home'],['ham dost hain','We are friends'],['aap kaise hain?','How are you? (to a man)'],['aap kaisi hain?','How are you? (to a woman)']])+
+ P('For an elder, use the “they” form as a sign of respect. <i>Daadi ghar par hain</i> means Grandma is at home.')],
+['Word order and negatives','main taiyaar nahin hoon',
+ P('The verb goes last. Say who, then what, then the action. To make it negative, put <i>nahin</i> right before the verb.')+
+ T('The order',['Who','What','Action','English'],[['main','paani','peeta hoon','I drink water (m)'],['vo','hindi','bolti hai','She speaks Hindi'],['ham','ghar par','hain','We are at home']],[0,1,2])+
+ G('<i>taiyaar</i>, ready. I am not ready',z(S,'taiyaar nahin',HAI))+
+ X([['vo yahaan nahin hai','He is not here'],['ye meri kitaab nahin hai','This is not my book'],['haan','yes'],['nahin','no']])],
+['Questions and question words','kya? kahaan? kab?',
+ P('For a yes or no question, put <i>kya</i> at the front, or just raise your voice at the end. For every other question, the question word sits right before the verb, not at the front.')+
+ T('Question words',['Hindi','English'],[['kya','what'],['kaun','who'],['kahaan','where'],['kab','when'],['kyon','why'],['kaise','how'],['kitna, kitne, kitni','how much, how many'],['kaunsa, kaunse, kaunsi','which'],['kiska, kiske, kiski','whose']])+
+ G('Where am I? Where are you?',z(S,'kahaan',HAI).map(x=>x+'?'))+
+ G('Am I ready? Are you ready?',z('kya',S,'taiyaar',HAI).map(x=>x+'?'))+
+ X([['ye kya hai?','What is this?'],['vo kaun hai?','Who is that?'],['tum kyon hans rahe ho?','Why are you laughing? (to a man)'],['ye kitne ka hai?','How much does this cost?']])],
+['Noun gender and plurals','ladka, ladke, ladki, ladkiyaan',
+ P('Every noun is masculine or feminine, like in Spanish. Learn the gender together with the word. Many words ending in <i>a</i> are masculine and many ending in <i>i</i> are feminine, but not all.')+
+ T('One and many',['Kind','One','Many','English'],[['m, ends in a','ladka','ladke','boy, boys'],['m, ends in a','kamra','kamre','room, rooms'],['m, any other ending','ghar','ghar','house, houses'],['f, ends in i','ladki','ladkiyaan','girl, girls'],['f, any other ending','kitaab','kitaabein','book, books']],[1,2])+
+ T('Common ones that break the pattern',['Hindi','English','Gender'],[['paani','water','m'],['aadmi','man','m'],['haathi','elephant','m'],['chai','tea','f'],['bhaasha','language','f'],['hava','air, wind','f']])+
+ X([['ek ladka','one boy'],['do ladke','two boys'],['teen kitaabein','three books']])],
+['Adjectives (tall, big, good)','main lamba hoon',
+ P('A describing word that ends in <i>a</i> changes to match. Use <i>a</i> for one man or masculine thing, <i>e</i> for several, and <i>i</i> for anything feminine. Words with any other ending never change.')+
+ G('<i>lamba</i>, tall. I am tall',mf(z(S,sp('lamba','lambe'),HAI),z(S,'lambi',HAI)))+
+ T('With things',['','One','Many'],[['m','bada ghar','bade ghar'],['f','badi kitaab','badi kitaabein']],[1,2])+
+ X([['vo bahut accha hai','He is very good'],['ye kamra chhota hai','This room is small'],['laal gaadi','red car (laal never changes)'],['main khush hoon','I am happy (khush never changes)']])]
+]],
+['Small words, belonging and feelings',[
+['Possessives (my, your, his)','mera, mere, meri',
+ P('These match the thing that is owned, not the owner. So <i>uski kitaab</i> means both his book and her book.')+
+ G('My, your, his and her',[['m one',['mera','tera','uska','hamaara','tumhaara','aapka','unka']],['m many',KE],['f',['meri','teri','uski','hamaari','tumhaari','aapki','unki']]])+
+ P('For a name or a noun, put <i>ka</i>, <i>ke</i> or <i>ki</i> after it, like ’s in English.')+
+ X([['mera bhai','my brother'],['mere bhai','my brothers'],['meri behen','my sister, whether you are a man or a woman'],['aapka naam kya hai?','What is your name?'],['Ravi ki gaadi','Ravi’s car'],['Ravi ka ghar','Ravi’s house']])],
+['Postpositions (in, on, from)','ghar mein, mez par',
+ P('English puts these words before the noun. Hindi puts them after. In the house is <i>ghar mein</i>, word for word “house in”.')+
+ T('The small words',['Hindi','English'],[['mein','in'],['par','on, at'],['se','from, by, with (a tool)'],['ko','to'],['tak','until, up to'],['ka, ke, ki','of, ’s'],['ke liye','for'],['ke saath','with (a person)'],['ke paas','near'],['ke baad','after'],['se pehle','before'],['ke baare mein','about']])+
+ P('The noun itself can change when one of these follows it. One masculine noun ending in <i>a</i> changes to <i>e</i>. Every plural noun ends in <i>on</i>.')+
+ T('Nouns before a small word',['Alone','One, before ko','Many, before ko'],[['ladka','ladke ko','ladkon ko'],['ghar','ghar ko','gharon ko'],['ladki','ladki ko','ladkiyon ko'],['kitaab','kitaab ko','kitaabon ko']],[0,1,2])+
+ X([['kamre mein','in the room'],['mez par kitaab hai','There is a book on the table'],['dost ke saath','with a friend'],['subah se shaam tak','from morning until evening']])],
+['Demonstratives (this, that, these, those)','ye, vo, is, us',
+ P('<i>ye</i> means this or these, for things near you. <i>vo</i> means that or those, for things farther away. They are the same words as he, she and they, and they never change for gender. The noun and the verb show whether there is one or many.')+
+ T('Pointing at things',['Hindi','English'],[['ye kitaab','this book'],['ye kitaabein','these books'],['vo ladka','that boy'],['vo ladke','those boys'],['ye ladki','this girl']])+
+ P('Before a small word from the last lesson, they change. For one thing, <i>ye</i> becomes <i>is</i> and <i>vo</i> becomes <i>us</i>. For many, they become <i>in</i> and <i>un</i>. The noun changes too.')+
+ T('Before a small word',['Hindi','English'],[['is ghar mein','in this house'],['in gharon mein','in these houses'],['us ladke ko','to that boy'],['un ladkon ko','to those boys'],['is baar','this time'],['us din','that day']])+
+ T('The same near and far pattern',['Near','Far','English'],[['yahaan','vahaan','here, there'],['ab','tab','now, then'],['aisa','vaisa','like this, like that'],['itna','utna','this much, that much'],['is tarah','us tarah','this way, that way']],[0,1])+
+ P('In books you will also see <i>ve</i> for “those” and “they”.')+
+ X([['ye kya hai?','What is this?'],['ye mere dost hain','These are my friends'],['vo kitaabein kiski hain?','Whose are those books?'],['is kamre mein kaun hai?','Who is in this room?'],['mujhe vo pasand hai','I like that one']])],
+['Pronouns with postpositions (with me, for you)','mujhse, mere liye',
+ P('Pronouns also change before a small word. There are two sets. Short words like <i>se</i>, <i>par</i> and <i>mein</i> join the first set. Longer ones starting with <i>ke</i> use <i>mere</i>, <i>tere</i>, <i>uske</i>, and the <i>ke</i> disappears.')+
+ G('<i>se</i>, from me, from you',SE)+
+ G('<i>par</i>, on me, on you',['mujh par','tujh par','us par','ham par','tum par','aap par','un par'])+
+ G('<i>ke liye</i>, for me, for you',z(KE,'liye'))+
+ G('<i>ke saath</i>, with me, with you',z(KE,'saath'))+
+ X([['mere saath chalo','Come with me'],['ye tumhaare liye hai','This is for you'],['mujhse baat karo','Talk to me (Hindi says “with me”)'],['mujh par bharosa karo','Trust me']])],
+['The “to me” form (mujhe)','mujhe, tumhein',
+ P('This set is the most useful one in spoken Hindi. It means “to me”, and the next two lessons are built on it. Both lines mean the same thing.')+
+ G('<i>ko</i>, to me, to you',[['',['mujhe','tujhe','use','hamein','tumhein','aapko','unhein']],['or',['mujhko','tujhko','usko','hamko','tumko','aapko','unko']]])+
+ P('<i>use</i> is said “oo-say”, not like the English word. The tables after this one use <i>usko</i> and <i>unko</i> so you never mix them up.')+
+ X([['mujhe bataao','Tell me'],['usko paani do','Give him water'],['main tumhein jaanta hoon','I know you (m speaking)'],['hamein dekho','Look at us']])],
+['Want and need a thing (chaahiye)','mujhe chai chaahiye',
+ P('To want or need a thing, say “to me, the thing, is wanted”. <i>chaahiye</i> never changes. To want to <b>do</b> something, see lesson 19.')+
+ G('I want tea',z(KO,'chai chaahiye'))+
+ X([['mujhe kuchh nahin chaahiye','I do not want anything'],['aapko kya chaahiye?','What would you like?'],['usko madad chaahiye','She needs help'],['mujhe do tikat chaahiye','I need two tickets']])],
+['Likes and feelings (I like, I know)','mujhe pasand hai',
+ P('Feelings come to you in Hindi. You do not like a thing, the thing is pleasing to you, just like <b>me gusta</b> in Spanish. The last word matches the thing, not you.')+
+ G('<i>pasand</i>, liking. I like Hindi',z(KO,'hindi pasand hai'))+
+ G('<i>pata</i>, knowing. I know',z(KO,'pata hai'))+
+ T('More that work this way',['Hindi','English'],[['mujhe bhookh lagi hai','I am hungry'],['mujhe pyaas lagi hai','I am thirsty'],['mujhe thand lag rahi hai','I am feeling cold'],['mujhe neend aa rahi hai','I am sleepy'],['mujhe hindi aati hai','I know Hindi (a skill)'],['mujhe yaad hai','I remember'],['mujhe lagta hai','I think, it seems to me']])+
+ X([['mujhe ye pasand nahin hai','I do not like this'],['mujhe nahin pata','I do not know'],['mujhe ye gaane pasand hain','I like these songs (many, so hain)']])],
+['Having things (I have)','mere paas gaadi hai',
+ P('Hindi has no verb for “have”. For objects, say the thing is near you with <i>ke paas</i>.')+
+ G('I have a car',z(KE,'paas gaadi hai'))+
+ P('For family and body parts, leave out <i>paas</i> and use <i>mera</i>, <i>mere</i> or <i>meri</i>.')+
+ X([['mere paas paise nahin hain','I do not have money'],['kya aapke paas pen hai?','Do you have a pen?'],['mera ek bhai hai','I have one brother'],['meri do behnein hain','I have two sisters'],['mere paas samay nahin hai','I do not have time']])]
+]],
+['Present tense, commands, can and want',[
+['Present tense (I speak)','main bolta hoon',
+ P('Use this for habits and facts. Take <i>na</i> off the verb to get its stem, add <i>ta</i>, <i>te</i> or <i>ti</i>, then add “am” from lesson 2.')+
+ T('Finding the stem',['Verb','Stem','English'],[['bolna','bol','to speak'],['karna','kar','to do'],['dekhna','dekh','to see'],['khaana','khaa','to eat'],['peena','pee','to drink'],['jaana','jaa','to go']],[0,1])+
+ G('<i>bolna</i>, to speak. I speak',mf(z(S,sp('bolta','bolte'),HAI),z(S,'bolti',HAI)))+
+ G('<i>jaana</i>, to go. I go',mf(z(S,sp('jaata','jaate'),HAI),z(S,'jaati',HAI)))+
+ X([['main roz chai peeti hoon','I drink tea every day (f)'],['vo Dilli mein rehta hai','He lives in Delhi'],['aap kya karte hain?','What do you do? (to a man)'],['main maans nahin khaata','I do not eat meat (m)']])+
+ P('With <i>nahin</i>, the last word is often dropped, as in the last example. Many women also say the <b>m</b> form with <i>ham</i>, especially in a mixed group.')],
+['Present continuous (I am speaking)','main bol raha hoon',
+ P('Use this for something happening right now. It is the stem, then <i>raha</i>, <i>rahe</i> or <i>rahi</i>, then “am”.')+
+ G('<i>bolna</i>, to speak. I am speaking',mf(z(S,'bol',sp('raha','rahe'),HAI),z(S,'bol rahi',HAI)))+
+ G('<i>karna</i>, to do. I am doing',mf(z(S,'kar',sp('raha','rahe'),HAI),z(S,'kar rahi',HAI)))+
+ X([['tum kya kar rahe ho?','What are you doing? (to a man)'],['main hindi seekh rahi hoon','I am learning Hindi (f)'],['baarish ho rahi hai','It is raining'],['main kal jaa raha hoon','I am going tomorrow (m)']])],
+['Commands (speak!, don’t go)','bolo, boliye',
+ P('Only the three “you” boxes matter here. The <i>aap</i> form already sounds like “please”. For “do not”, put <i>mat</i> before the verb.')+
+ T('Commands',['English','tu','tum','aap'],[['speak','bol','bolo','boliye'],['look','dekh','dekho','dekhiye'],['eat','khaa','khaao','khaaiye'],['go','jaa','jaao','jaaiye'],['come','aa','aao','aaiye']],[1,2,3])+
+ T('Four that change shape',['English','tu','tum','aap'],[['do','kar','karo','keejiye'],['give','de','do','deejiye'],['take','le','lo','leejiye'],['drink','pee','piyo','peejiye']],[1,2,3])+
+ X([['mat jaao','Do not go'],['yahaan baithiye','Please sit here'],['dheere boliye','Please speak slowly'],['phir se bolo','Say it again']])],
+['Can (I can speak)','main bol sakta hoon',
+ P('Put the stem first, then <i>sakna</i> with the normal present endings.')+
+ G('<i>bolna</i>, to speak. I can speak',mf(z(S,'bol',sp('sakta','sakte'),HAI),z(S,'bol sakti',HAI)))+
+ X([['main hindi bol sakti hoon','I can speak Hindi (f)'],['kya aap meri madad kar sakte hain?','Can you help me? (to a man)'],['vo nahin aa sakta','He cannot come'],['ham yahaan baith sakte hain','We can sit here']])],
+['Want to (I want to go)','main jaana chaahta hoon',
+ P('To want to do something, keep the whole verb, <i>na</i> included, and add <i>chaahna</i> with the normal present endings.')+
+ G('<i>jaana</i>, to go. I want to go',mf(z(S,'jaana',sp('chaahta','chaahte'),HAI),z(S,'jaana chaahti',HAI)))+
+ X([['main hindi seekhna chaahti hoon','I want to learn Hindi (f)'],['tum kya khaana chaahte ho?','What do you want to eat? (to a man)'],['vo ghar jaana chaahta hai','He wants to go home'],['main nahin jaana chaahta','I do not want to go (m)']])]
+]],
+['Past tenses',[
+['Past of to be (I was)','main tha',
+ P('This replaces “am” whenever you talk about the past.')+
+ G('<i>hona</i>, to be. I was',mf(z(S,THA),z(S,THI)))+
+ X([['main ghar par thi','I was at home (f)'],['tum kahaan the?','Where were you? (to a man)'],['khaana accha tha','The food was good'],['vo mere dost the','They were my friends']])],
+['Past habitual (I used to speak)','main bolta tha',
+ P('Take lesson 15 and swap “am” for “was”.')+
+ G('<i>bolna</i>, to speak. I used to speak',mf(z(S,sp('bolta','bolte'),THA),z(S,'bolti',THI)))+
+ X([['main vahaan rehta tha','I used to live there (m)'],['ham roz milte the','We used to meet every day'],['vo gaana gaati thi','She used to sing'],['main chai nahin peeti thi','I did not use to drink tea (f)']])],
+['Past continuous (I was speaking)','main bol raha tha',
+ P('Take lesson 16 and swap “am” for “was”.')+
+ G('<i>bolna</i>, to speak. I was speaking',mf(z(S,'bol',sp('raha','rahe'),THA),z(S,'bol rahi',THI)))+
+ X([['main so rahi thi','I was sleeping (f)'],['tum kya kar rahe the?','What were you doing? (to a man)'],['baarish ho rahi thi','It was raining'],['vo kitaab padh raha tha','He was reading a book']])],
+['Simple past (I went, I came)','main gaya',
+ P('For something finished, add <i>a</i>, <i>e</i>, <i>i</i> or <i>een</i> to the stem. This lesson covers verbs of moving and being, such as go, come, sit, sleep and wake up. Verbs that act on a thing come next.')+
+ G('<i>jaana</i>, to go. I went',mf(z(S,sp('gaya','gaye')),z(S,sp('gayi','gayeen'))))+
+ G('<i>baithna</i>, to sit. I sat',mf(z(S,sp('baitha','baithe')),z(S,sp('baithi','baitheen'))))+
+ T('More verbs like these',['Verb','m one','m many','f one','f many'],[['aana, come','aaya','aaye','aayi','aayeen'],['sona, sleep','soya','soye','soyi','soyeen'],['uthna, get up','utha','uthe','uthi','utheen'],['rukna, stop','ruka','ruke','ruki','rukeen']],[1,2,3,4])+
+ X([['main kal Dilli gayi','I went to Delhi yesterday (f)'],['vo nahin aaya','He did not come'],['ham der se uthe','We got up late'],['tum kab aaye?','When did you come? (to a man)']])],
+['Simple past with ne (I ate, I saw)','maine khaana khaaya',
+ P('When the action is done <b>to</b> something (eat food, see a film, read a book), the person takes <i>ne</i>. The verb stops matching the person and matches the thing instead. So men and women say exactly the same sentence.')+
+ G('<i>khaana khaana</i>, to eat food. I ate food',z(NE,'khaana khaaya'))+
+ T('The verb follows the thing',['Hindi','English','Thing eaten'],[['maine kela khaaya','I ate a banana','m, one'],['maine do kele khaaye','I ate two bananas','m, many'],['maine roti khaayi','I ate a roti','f, one'],['maine do rotiyaan khaayeen','I ate two rotis','f, many']])+
+ P('If the thing has <i>ko</i> after it, the verb always ends in <i>a</i>. A few verbs never take <i>ne</i>, even with a thing. The ones to remember are <i>laana</i> (bring), <i>bhoolna</i> (forget) and usually <i>bolna</i> (speak).')+
+ X([['maine film dekhi','I watched a film'],['usne kitaab padhi','She read the book'],['maine us ladki ko dekha','I saw that girl'],['main chaabi bhool gaya','I forgot the key (m, no ne)']])],
+['Irregular past verbs','kiya, diya, liya',
+ P('Six very common verbs do not follow the pattern. Learn these by heart.')+
+ T('The six',['Verb','m one','m many','f one','f many'],[['karna, do','kiya','kiye','ki','keen'],['dena, give','diya','diye','di','deen'],['lena, take','liya','liye','li','leen'],['peena, drink','piya','piye','pee','peen'],['jaana, go','gaya','gaye','gayi','gayeen'],['hona, happen','hua','hue','hui','hueen']],[1,2,3,4])+
+ G('<i>kaam karna</i>, to work. I worked',z(NE,'kaam kiya'))+
+ X([['usne mujhe paise diye','He gave me money'],['maine chai pee','I drank tea'],['tumne kya kiya?','What did you do?'],['kya hua?','What happened?']])],
+['Perfect tenses (I have gone, I had gone)','main gaya hoon, main gaya tha',
+ P('Add “am” to the finished past for “have”, and “was” for “had”.')+
+ G('<i>jaana</i>, to go. I have gone',mf(z(S,sp('gaya','gaye'),HAI),z(S,'gayi',HAI)))+
+ G('I had gone',mf(z(S,sp('gaya','gaye'),THA),z(S,'gayi',THI)))+
+ G('<i>khaana khaana</i>, to eat food. I have eaten',z(NE,'khaana khaaya hai'))+
+ P('With <i>ne</i>, the verb and the “is” both follow the thing, so every box is the same. For “I had eaten”, change <i>hai</i> to <i>tha</i>.')+
+ X([['vo aa gayi hai','She has arrived'],['maine ye film dekhi hai','I have seen this film'],['kya aapne khaana khaaya hai?','Have you eaten?'],['main pehle yahaan aaya tha','I had come here before (m)']])]
+]],
+['Future, if, have to and should',[
+['Future tense (I will speak)','main boloonga',
+ P('The future is one word. The ending carries both the person and the gender.')+
+ G('<i>bolna</i>, to speak. I will speak',mf(z(S,fut('bol')),z(S,futF('bol'))))+
+ G('<i>jaana</i>, to go. I will go',mf(z(S,JA),z(S,JAF)))+
+ G('<i>hona</i>, to be. I will be',mf(z(S,HOGA),z(S,HOGI)))+
+ T('Two short ones',['Verb','I','he','we','tum'],[['dena, give','doonga','dega','denge','doge'],['lena, take','loonga','lega','lenge','loge']],[1,2,3,4])+
+ X([['main kal aaoongi','I will come tomorrow (f)'],['tum kab jaaoge?','When will you go? (to a man)'],['ham phir milenge','We will meet again'],['vo nahin bolega','He will not speak']])],
+['Subjunctive (shall I, let’s, maybe)','main boloon?',
+ P('Take the future and remove <i>ga</i>, <i>ge</i> or <i>gi</i>. Gender disappears, so there is one line. Use it for offers, suggestions, wishes and maybes.')+
+ G('<i>bolna</i>, to speak. Shall I speak, may he speak',z(S,['boloon','bole','bole','bolein','bolo','bolein','bolein']))+
+ G('<i>jaana</i>, to go. Shall I go',z(S,['jaaoon','jaaye','jaaye','jaayein','jaao','jaayein','jaayein']))+
+ X([['chalein?','Shall we go?'],['main andar aaoon?','May I come in?'],['shaayad vo aaye','Maybe he will come'],['main chaahta hoon ki tum jaao','I want you to go (m speaking)'],['ham kya karein?','What should we do?']])],
+['Conditionals (if)','agar main bolta, to',
+ P('Start with <i>agar</i> (if) and open the second half with <i>to</i> (then). For something that can really happen, use the future in both halves.')+
+ X([['agar tum aaoge, to main khaana banaaoonga','If you come, I will cook (m)'],['agar baarish hogi, to ham nahin jaayenge','If it rains, we will not go']])+
+ P('For something that did not happen, use <i>bolta</i> with nothing after it, in both halves.')+
+ G('<i>bolna</i>, to speak. If I had spoken',mf(z('agar',S,sp('bolta','bolte')),z('agar',S,sp('bolti','bolteen'))))+
+ T('What might have been',['Hindi','English'],[['agar main jaanta, to main bata deta','If I had known, I would have told you (m)'],['agar vo aati, to accha hota','If she had come, it would have been good']])],
+['Guessing (he must be sleeping)','vo so raha hoga',
+ P('When you are guessing, swap “am” for the future of <i>hona</i> from lesson 27. English says “he must be sleeping”.')+
+ G('<i>bolna</i>, to speak. I must be speaking',mf(z(S,'bol',sp('raha','rahe'),HOGA),z(S,'bol rahi',HOGI)))+
+ X([['vo so rahi hogi','She must be sleeping'],['vo ghar par hoga','He must be at home'],['vo pahunch gaye honge','They must have arrived'],['aap thak gaye honge','You must be tired (to a man)']])],
+['Have to (I have to go)','mujhe jaana hai',
+ P('This goes back to <i>mujhe</i>. Say “to me, going is”.')+
+ G('<i>jaana</i>, to go. I have to go',z(KO,'jaana hai'))+
+ T('Change the last word to change the meaning',['Hindi','English'],[['mujhe jaana hai','I have to go, I need to go'],['mujhe jaana tha','I was supposed to go'],['mujhe jaana padta hai','I have to go, again and again'],['mujhe jaana pada','I had to go, and I did'],['mujhe jaana padega','I will have to go']])+
+ P('If there is a thing in the sentence, the verb matches it. Work is masculine, roti is feminine.')+
+ X([['mujhe kaam karna hai','I have to work'],['mujhe roti khaani hai','I have to eat roti'],['usko kal jaana padega','He will have to go tomorrow'],['tumhein kuchh nahin karna hai','You do not have to do anything']])],
+['Should (I should go)','mujhe jaana chaahiye',
+ P('The same sentence as lesson 31, with <i>chaahiye</i> at the end. Add <i>tha</i> for “should have”.')+
+ G('<i>jaana</i>, to go. I should go',z(KO,'jaana chaahiye'))+
+ G('I should have gone',z(KO,'jaana chaahiye tha'))+
+ X([['tumhein sona chaahiye','You should sleep'],['hamein kya karna chaahiye?','What should we do?'],['aapko ye nahin karna chaahiye','You should not do this'],['mujhe hindi seekhni chaahiye','I should learn Hindi']])]
+]],
+['Advanced grammar',[
+['Already (I have already eaten)','main khaa chuka hoon',
+ P('Put the stem first, then <i>chuka</i>, <i>chuke</i> or <i>chuki</i>, then “am”. There is no <i>ne</i> here, even with a thing.')+
+ G('<i>khaana</i>, to eat. I have already eaten',mf(z(S,'khaa',sp('chuka','chuke'),HAI),z(S,'khaa chuki',HAI)))+
+ X([['main ye film dekh chuki hoon','I have already seen this film (f)'],['vo jaa chuka hai','He has already left'],['ham khaana khaa chuke the','We had already eaten']])],
+['Compound verbs (helper verbs)','kar liya, bata do, so gaya',
+ P('Hindi speakers often add a second verb after the stem. It loses its own meaning and adds a feeling. Without it, a sentence can sound unfinished.')+
+ T('The three to learn first',['Helper','What it adds','Example','English'],[['jaana','a change is complete','vo so gaya','He fell asleep'],['lena','done for yourself','maine khaa liya','I have eaten, I am done'],['dena','done for someone else','usne bata diya','He told (someone)']],[0,2])+
+ G('<i>kar lena</i>, to get done. I finished the work',z(NE,'kaam kar liya'))+
+ G('<i>so jaana</i>, to fall asleep. I fell asleep',mf(z(S,'so',sp('gaya','gaye')),z(S,'so',sp('gayi','gayeen'))))+
+ X([['mujhe bata do','Tell me (go ahead and tell me)'],['baith jaao','Sit down'],['ye le lo','Take this'],['darvaaza band kar do','Close the door']])],
+['Doing one thing then another (khaakar)','khaakar, jaakar',
+ P('To link two actions by the same person, add <i>kar</i> to the first stem. It never changes. The one exception is <i>karna</i>, which becomes <i>karke</i>.')+
+ G('<i>khaakar</i>, after eating. I will eat and then go',mf(z(S,'khaakar',JA),z(S,'khaakar',JAF)))+
+ X([['ghar jaakar phone karo','Call when you get home'],['vo haath dhokar baitha','He washed his hands and sat down'],['kaam karke aao','Finish the work and come'],['ye sunkar main khush hui','I was happy to hear this (f)']])],
+['Start and let (I started, let me)','main bolne laga',
+ P('Change the <i>na</i> of the verb to <i>ne</i>. Add <i>lagna</i> for starting, or <i>dena</i> for letting.')+
+ G('<i>bolna</i>, to speak. I started speaking',mf(z(S,'bolne',sp('laga','lage')),z(S,'bolne',sp('lagi','lageen'))))+
+ G('<i>dena</i>, to let. He let me speak',z('usne',KO,'bolne diya'))+
+ X([['baarish hone lagi','It started to rain'],['mujhe sone do','Let me sleep'],['vo hansne lagi','She started laughing'],['usko jaane do','Let him go']])],
+['Reflexive (my own, myself)','apna, khud',
+ P('When the owner is also the person doing the action, do not use <i>mera</i> or <i>uska</i>. Use <i>apna</i>, <i>apne</i> or <i>apni</i> for everyone.')+
+ G('<i>apna kaam</i>, own work. I do my own work',mf(z(S,'apna kaam',sp('karta','karte'),HAI),z(S,'apna kaam karti',HAI)))+
+ T('Why it matters',['Hindi','English'],[['vo apni gaadi chalaata hai','He drives his own car'],['vo uski gaadi chalaata hai','He drives someone else’s car']])+
+ X([['apna naam likho','Write your name'],['main khud karoongi','I will do it myself (f)'],['apna khayaal rakhna','Take care of yourself']])],
+['Comparisons (taller, the tallest)','mujhse lamba',
+ P('There is no “-er” in Hindi. Say “from me, tall” with <i>se</i>. For “the most”, use <i>sabse</i>, which means “than all”.')+
+ G('Ravi is taller than me',z('Ravi',SE,'lamba hai'))+
+ X([['ye usse accha hai','This is better than that'],['vo sabse lambi hai','She is the tallest'],['mujhe chai coffee se zyaada pasand hai','I like tea more than coffee'],['ye sabse accha hai','This is the best']])],
+['Relative clauses (the one who)','jo, vo',
+ P('Hindi uses pairs. The <i>j</i> word opens the first half and its partner opens the second.')+
+ T('The pairs',['First half','Second half','English'],[['jo','vo','the one who'],['jab','tab','when'],['jahaan','vahaan','where'],['jaisa','vaisa','the way, like'],['jitna','utna','as much as']],[0,1])+
+ T('jo before a small word',['Before','One','Many'],[['se, from','jisse','jinse'],['ko, to','jisko','jinko'],['ne','jisne','jinhonne'],['ka, whose','jiska','jinka']],[1,2])+
+ X([['jo ladka vahaan khada hai, vo mera bhai hai','The boy standing there is my brother'],['jab vo aaya, tab main so rahi thi','When he came, I was sleeping (f)'],['jahaan tum jaaoge, vahaan main jaaoonga','Where you go, I will go (m)'],['jitna chaahiye, utna lo','Take as much as you need']])],
+['Causative and passive (get it done)','main karvaata hoon',
+ P('Many verbs come in a family. One form means doing it, one means doing it to or for someone, and one ending in <i>vaana</i> means having someone else do it.')+
+ T('Verb families',['Do it','Do it for someone','Have it done'],[['khaana, eat','khilaana, feed','khilvaana'],['dekhna, see','dikhaana, show','dikhvaana'],['seekhna, learn','sikhaana, teach','sikhvaana'],['banna, be made','banaana, make','banvaana']],[0,1,2])+
+ G('<i>karvaana</i>, from <i>karna</i>, to do. I get work done',mf(z(S,'kaam',sp('karvaata','karvaate'),HAI),z(S,'kaam karvaati',HAI)))+
+ P('When nobody is named, use the finished past with <i>jaana</i>. This is the English “is spoken”, “was made”.')+
+ T('It is done',['Hindi','English'],[['yahaan hindi boli jaati hai','Hindi is spoken here'],['khaana banaaya gaya','The food was made'],['kaam kiya jaayega','The work will be done']])+
+ X([['maine baal katvaaye','I got my hair cut'],['mujhe hindi sikhaao','Teach me Hindi'],['mujhe apna ghar dikhaao','Show me your house']])]
+]]
+];
+
+const SPELL=P('Every Hindi word in the lessons is written in English letters, spelled the way it sounds. Read this once and the rest is easy.')+
+ T('Vowels',['Spelling','Say it like','Example'],[['a','the u in <b>cup</b>','ham, said like “hum”'],['aa','the a in <b>father</b>','aap'],['a at the end of a word','long, the a in <b>father</b>','bolta'],['i','the i in <b>sit</b>','kitaab'],['ee','the ee in <b>see</b>','theek'],['i at the end of a word','long, the ee in <b>see</b>','bolti'],['u','the u in <b>put</b>','tum'],['oo','the oo in <b>food</b>','bhookh'],['u at the end of a word','long, the oo in <b>food</b>','tu'],['e','the ay in <b>say</b>, kept short','mere'],['ai','the e in <b>bed</b>, held longer','hai'],['o','the o in <b>go</b>','bolo'],['au','the aw in <b>saw</b>','kaun']],[2])+
+ T('Consonants',['Spelling','Say it like','Example'],[['t, d','tongue touching the back of your teeth, softer than English','tum, do'],['th','a t with a puff of air, never the th in <b>think</b>','theek'],['kh, gh, ph, bh, dh, jh','the first letter with a puff of air','khaana, ghar'],['ch','the ch in <b>chair</b>','chai'],['chh','ch with a puff of air','kuchh'],['cc','a ch you hold for a moment','accha'],['v','between v and w','vo'],['r','a quick tap, like Spanish <b>pero</b>','mera']],[2])+
+ P('An <i>n</i> at the end of these words is hummed through the nose, not fully said. They are <i>main</i>, <i>mein</i>, <i>hain</i>, <i>hoon</i>, <i>kahaan</i>, <i>theen</i> and plurals like <i>kitaabein</i>. One spelling to watch is <i>nahin</i>, which is said “na-heen”. <i>chai</i> and <i>bhai</i> keep their everyday spelling and rhyme with “eye”.');
+
+/* ---------- letters and writing ---------- */
+const fillLetters=()=>{
+const $=id=>document.getElementById(id);
+const V=[['अ','a','u in cup',''],['आ','aa','a in father','ा'],['इ','i','i in sit','ि'],['ई','ee','ee in see','ी'],['उ','u','u in put','ु'],['ऊ','oo','oo in food','ू'],['ऋ','ri','ri in rich','ृ'],['ए','e','ay in say, kept short','े'],['ऐ','ai','e in bed, held longer','ै'],['ओ','o','o in go','ो'],['औ','au','aw in saw','ौ'],['अं','an','a hum, n or m to match the next letter','ं'],['अँ','an','the vowel said through your nose','ँ'],['अः','ah','a small breath of h (rare)','ः']];
+const C=[['क','k','k in skate'],['ख','kh','k with a puff of air'],['ग','g','g in go'],['घ','gh','g with a puff of air'],['ङ','ng','ng in sing (rare)'],
+['च','ch','ch in chair'],['छ','chh','ch with a puff of air'],['ज','j','j in jam'],['झ','jh','j with a puff of air'],['ञ','ny','ny in canyon (rare)'],
+['ट','T','t, tongue curled back'],['ठ','Th','curled t with a puff of air'],['ड','D','d, tongue curled back'],['ढ','Dh','curled d with a puff of air'],['ण','N','n, tongue curled back'],
+['त','t','soft t, tongue on your teeth'],['थ','th','soft t with a puff of air'],['द','d','soft d, close to th in the'],['ध','dh','soft d with a puff of air'],['न','n','n in no'],
+['प','p','p in spin'],['फ','ph','p with a puff of air'],['ब','b','b in bat'],['भ','bh','b with a puff of air'],['म','m','m in man'],
+['य','y','y in yes'],['र','r','quick tap, like Spanish pero'],['ल','l','l in love'],['व','v','between v and w'],
+['श','sh','sh in ship'],['ष','sh','sounds the same as श'],['स','s','s in sun'],['ह','h','h in hat']];
+const D=[['ड़','R','curl your tongue and flick it forward'],['ढ़','Rh','the same flick with a puff of air'],['ज़','z','z in zoo'],['फ़','f','f in fan'],['क़','q','k from deep in the throat, often said as k'],['ख़','kh','ch in Scottish loch'],['ग़','gh','a soft gargled g']];
+const tile=a=>a.map(([l,r,s])=>`<div><b lang="hi">${l}</b><strong>${r}a</strong><small>${s}</small></div>`).join('');
+// columns listed in h are shown as large script
+const rows=(id,a,h)=>$(id).insertAdjacentHTML('beforeend',a.map(r=>`<tr>${r.map((c,k)=>`<td${h.includes(k)?' class="hi" lang="hi"':''}>${c}</td>`).join('')}</tr>`).join(''));
+rows('vow',V.map(([l,r,s,m])=>[l,`<b>${r}</b>`,s,`क${m} <small style="font-size:17px;color:var(--mute)">k${r}</small>`]),[0,3]);
+$('con').innerHTML=tile(C);$('dot').innerHTML=tile(D);
+rows('where',[['After the letter','ा ी ो ौ','मा मी मो मौ','maa, mee, mo, mau'],['Before the letter','ि','मि','mi'],['Under the letter','ु ू ृ','मु मू मृ','mu, moo, mri'],['On top of the letter','े ै ं ँ','मे मै मं मँ','me, mai, man, man (nasal)']],[1,2]);
+const cols=V.filter(v=>!['ऋ','अँ','अः'].includes(v[0])); // ponytail: the three rare ones stay out of the big chart
+$('all').innerHTML=`<thead><tr>${cols.map(v=>`<th><span class="hi" lang="hi">${v[0]}</span><br>${v[1]}</th>`).join('')}</tr></thead>`+C.filter(c=>!'ङञ'.includes(c[0])).map(([l,r])=>`<tr>${cols.map(v=>`<td><span class="hi" lang="hi">${l+v[3]}</span><small>${r+v[1]}</small></td>`).join('')}</tr>`).join('');
+rows('join',[['स् + त','स्त','sta','दोस्त, dost, friend'],['क् + य','क्य','kya','क्या, kya, what'],['म् + ह','म्ह','mha','तुम्हारा, tumhaara, your'],['न् + द','न्द','nda','हिन्दी, hindi, Hindi'],['च् + छ','च्छ','chchha','अच्छा, accha, good'],['त् + त','त्त','tta','कुत्ता, kutta, dog'],['प् + र','प्र','pra (र goes under)','प्यार and प्रेम, pyaar and prem, love'],['र् + म','र्म','rma (र goes on top)','गर्म, garm, hot'],['ट् + र','ट्र','Tra','ट्रेन, Tren, train'],['क् + ष','क्ष','ksha','कक्षा, kaksha, class'],['त् + र','त्र','tra','मित्र, mitra, friend'],['ज् + ञ','ज्ञ','gya','ज्ञान, gyaan, knowledge'],['श् + र','श्र','shra','श्री, shri, Mr']],[0,1]);
+rows('word',[['नाम','न + ा + म','naam','name'],['घर','घ + र','ghar','house'],['पानी','प + ा + न + ी','paani','water'],['किताब','क + ि + त + ा + ब','kitaab','book'],['लड़की','ल + ड़ + क + ी','laRki (ladki in the lessons)','girl'],['मैं','म + ै + ं','main','I'],['तू','त + ू','tu','you (very close)'],['वो','व + ो','vo','he, she, they'],['हम','ह + म','ham','we'],['तुम','त + ु + म','tum','you (casual)'],['आप','आ + प','aap','you (formal)'],['हूँ','ह + ू + ँ','hoon','am'],['नहीं','न + ह + ी + ं','nahin','no, not'],['नमस्ते','न + म + स् + त + े','namaste','hello']],[0,1]);
+};
+/* ---------- gender game ---------- */
+const W=`ladka boy m|kamra room m|ghar house m|paani water m|aadmi man m|haathi elephant m|darvaaza door m|kapda cloth m|joota shoe m|kutta dog m|ghoda horse m|din day m|saal year m|mahina month m|samay time m|khaana food m|doodh milk m|dahi yogurt m|ghee ghee m|chaaval rice m|phal fruit m|kela banana m|aam mango m|seb apple m|aaloo potato m|namak salt m|paisa money m|kaam work m|desh country m|shahar city m|gaanv village m|baazaar market m|pankha fan m|sapna dream m|dil heart m|haath hand m|pair foot m|sar head m|kaan ear m|daant tooth m|pet stomach m|phool flower m|ped tree m|patta leaf m|pahaad mountain m|suraj sun m|chaand moon m|aasmaan sky m|baadal cloud m|akhbaar newspaper m|sawaal question m|javaab answer m|naam name m|rang colour m|gaana song m|tyohaar festival m|kaagaz paper m|chashma glasses m|taala lock m|bistar bed m|takiya pillow m|moti pearl m|ladki girl f|aurat woman f|kitaab book f|chai tea f|roti flatbread f|sabzi vegetable f|daal lentils f|cheeni sugar f|mithaai sweets f|kursi chair f|mez table f|khidki window f|deevaar wall f|chhat roof f|gaadi car f|bas bus f|saikil bicycle f|sadak road f|nadi river f|baarish rain f|hava wind f|dhoop sunshine f|raat night f|subah morning f|shaam evening f|duniya world f|zindagi life f|baat talk, matter f|aavaaz voice f|bhaasha language f|kahaani story f|tasveer picture f|cheez thing f|ghadi watch, clock f|chaabi key f|botal bottle f|thaali plate f|kameez shirt f|saadi sari f|topi cap, hat f|aankh eye f|naak nose f|ungli finger f|dukaan shop f|dava medicine f|neend sleep f|bhookh hunger f|yaad memory f|khushi happiness f|galti mistake f|madad help f|jagah place f|umar age f|chhutti holiday f|naukri job f|kalam pen f|aag fire f|barf ice, snow f`.split('|').map(x=>{const p=x.split(' ');return [p[0],p.slice(1,-1).join(' '),p.at(-1)]});
+const GAME=`<header><nav><a href="#contents">All lessons</a></nav><h1>Gender game</h1><p>Is the word masculine or feminine? <span class="kb">Press M or F, then Enter for the next word.</span></p></header><main><div class="game"><p class="gs" id="gs"></p><p class="gw" id="gw"></p><p class="ge" id="ge"></p><div class="gb"><button id="bm">Masculine</button><button id="bf">Feminine</button></div><p id="gr" aria-live="polite"></p><button id="gn">Next word</button></div></main>`;
+let q=[],cur,done=false,right=0,seen=0,streak=0;
+const tip=([w,,g])=>{const e=/(a|i|ee)$/.exec(w)?.[1];
+  if(e=='a')return g=='m'?'It ends in a, like most masculine words.':'It breaks the pattern. It ends in a but is feminine.';
+  if(e)return g=='f'?'It ends in i, like most feminine words.':'It breaks the pattern. It ends in i but is masculine.';
+  return 'The ending gives no clue, so this one has to be learned by heart.'};
+const nextWord=()=>{if(!q.length)q=W.map((_,i)=>i).sort(()=>Math.random()-.5);cur=W[q.shift()];done=false;
+  const $=id=>document.getElementById(id);$('gw').textContent=cur[0];$('ge').textContent=cur[1];$('gr').textContent='';$('gn').hidden=true;
+  for(const b of [$('bm'),$('bf')]){b.disabled=false;b.className=''}
+  $('gs').textContent=seen?`${right} right out of ${seen}${streak>2?`, ${streak} in a row`:''}`:`${W.length} words. Ones you miss come back.`};
+const answer=g=>{if(done)return;done=true;seen++;const ok=g==cur[2],$=id=>document.getElementById(id);
+  if(ok){right++;streak++}else{streak=0;q.splice(3,0,W.indexOf(cur))}
+  for(const b of [$('bm'),$('bf')])b.disabled=true;$(cur[2]=='m'?'bm':'bf').className='on';
+  $('gr').innerHTML=`<b>${ok?'Right.':'Not quite, it is '+(cur[2]=='m'?'masculine.':'feminine.')}</b> ${tip(cur)}<br>You say <i>${cur[2]=='m'?'accha':'acchi'} ${cur[0]}</i>, a good ${cur[1].split(',')[0]}.`;
+  $('gn').hidden=false;$('gn').focus();
+  $('gs').textContent=`${right} right out of ${seen}${streak>2?`, ${streak} in a row`:''}`};
+const startGame=()=>{const $=id=>document.getElementById(id);$('bm').onclick=()=>answer('m');$('bf').onclick=()=>answer('f');$('gn').onclick=nextWord;nextWord()};
+addEventListener('keydown',e=>{if(location.hash!='#gender'||e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase();if(k=='m'||k=='f')answer(k);else if(k=='enter'&&done&&document.activeElement?.id!='gn')nextWord()});
+/* ---------- pages ---------- */
+const L=UNITS.flatMap(([u,ls])=>ls.map(l=>[...l,u]));
+let n=0;
+const HOME=`<header><h1>Hindi lessons</h1><p>40 lessons, three a week, 14 weeks. Do them in order, because each one builds on the last.</p>${G('The boxes every table follows',S)}</header><main><nav><a href="#spelling">Start here. How to read the spelling</a><a href="#letters">Letters and writing</a><a href="#gender">Gender game</a></nav>${UNITS.map(([u,ls])=>`<h2>${u}</h2><ol>${ls.map(l=>{n++;return `<li><a href="#lesson-${n}"><span>${n}</span><b>${l[0]}</b><i>${l[1]}</i><span>Week ${Math.ceil(n/3)}</span></a></li>`}).join('')}</ol>`).join('')}</main>`;
+const link=k=>k<1?'<a href="#spelling">Back to the spelling</a>':k>L.length?'<span></span>':`<a href="#lesson-${k}">${k}. ${L[k-1][0]}</a>`;
+const show=()=>{
+  const h=location.hash.slice(1),k=+(h.match(/^lesson-(\d+)$/)||[])[1],l=L[k-1],app=document.getElementById('app');
+  if(l)app.innerHTML=`<header><nav><a href="#contents">All lessons</a><a class="at">Lesson ${k}, week ${Math.ceil(k/3)}</a></nav><h1>${l[0]}</h1><p><i>${l[1]}</i></p></header><main>${l[2]}<footer><nav>${link(k-1)}${link(k+1)}</nav></footer></main>`;
+  else if(h=='gender'){app.innerHTML=GAME;startGame()}
+  else if(h=='letters'){app.innerHTML=document.getElementById('letters').innerHTML;fillLetters()}
+  else if(h=='spelling')app.innerHTML=`<header><nav><a href="#contents">All lessons</a></nav><h1>How to read the spelling</h1></header><main>${SPELL}<footer><nav><span></span>${link(1)}</nav></footer></main>`;
+  else app.innerHTML=HOME;
+  scrollTo(0,0);
+};
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
