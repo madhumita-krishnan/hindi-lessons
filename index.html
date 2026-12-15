@@ -73,6 +73,20 @@ button{font:inherit;font-weight:600;min-height:56px;border-radius:12px;border:2p
 button:disabled{cursor:default;opacity:.55}button.on{background:var(--hi);color:var(--bg);opacity:1}
 #gn{width:100%;background:var(--hi);color:var(--bg)}
 #gr{min-height:5em}
+.prac{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:flex-start}
+.prac a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid #fff;border-radius:12px;text-decoration:none;font-weight:600}
+.card{width:100%;min-height:230px;display:grid;place-content:center;gap:12px;padding:24px;margin-top:20px;border:1px solid var(--line);border-radius:16px;font-size:22px;line-height:1.3}
+.card small{font-size:14px;font-weight:400;color:var(--mute)}
+.card b{font-size:26px;color:var(--hi)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.row button{padding:0 18px;border-width:1px;min-height:48px}
+.gb button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.tq{font-size:24px;font-weight:600;line-height:1.3;margin:22px 0}
+#tf{display:flex;gap:10px}#tf button{padding:0 20px}
+#ti{flex:1;font:inherit;font-size:18px;min-height:56px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}#ti:focus{border-color:var(--hi);outline:none}
+#tr{min-height:84px;display:grid;place-items:center}
+.ic{width:60px;height:60px}.ok{color:var(--hi)}.no{color:#d4493b}
+#th{font-size:20px;color:var(--hi);font-weight:600;min-height:1.5em}
+.note{color:var(--mute);font-size:15px;margin-top:22px}
 @media(hover:none),(pointer:coarse){.kb{display:none}}
 </style>
 </head>
@@ -131,10 +145,11 @@ const JA=['jaaoonga','jaayega','jaayega','jaayenge','jaaoge','jaayenge','jaayeng
 // join words into the 7 forms; an array gives one word per box
 const z=(...a)=>S.map((_,k)=>a.map(p=>Array.isArray(p)?p[k]:p).filter(Boolean).join(' '));
 const mf=(m,f)=>[['m',m],['f',f]];
-const cell=(k,L,r='')=>`<td${r}><small>${WHO[k]}</small>${L.filter((x,i)=>!i||x[1][k]!=L[0][1][k]).map(([l,f])=>`<div>${l?`<abbr${l=='m'?' title="masculine"':l=='f'?' title="feminine"':''}>${l}</abbr>`:''}<i>${f[k]}</i></div>`).join('')}</td>`;
-const G=(cap,L)=>{if(!Array.isArray(L[0]))L=[['',L]];return `<table class="box"><caption>${cap}</caption><tr>${cell(0,L)}${cell(3,L)}</tr><tr>${cell(1,L,' rowspan="2"')}${cell(4,L)}</tr><tr>${cell(5,L)}</tr><tr>${cell(2,L)}${cell(6,L)}</tr></table>`};
+const st=h=>String(h).replace(/<[^>]+>/g,''),at=x=>st(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+const cell=(k,L,r='',cap='')=>`<td${r}><small>${WHO[k]}</small>${L.filter((x,i)=>!i||x[1][k]!=L[0][1][k]).map(([l,f])=>`<div${l=='or'?'':` data-c="${at(cap)}" data-q="${at(WHO[k]+(l?' ('+l+')':''))}" data-a="${at(f[k])}"`}>${l?`<abbr${l=='m'?' title="masculine"':l=='f'?' title="feminine"':''}>${l}</abbr>`:''}<i>${f[k]}</i></div>`).join('')}</td>`;
+const G=(cap,L)=>{if(!Array.isArray(L[0]))L=[['',L]];return `<table class="box"><caption>${cap}</caption><tr>${cell(0,L,'',cap)}${cell(3,L,'',cap)}</tr><tr>${cell(1,L,' rowspan="2"',cap)}${cell(4,L,'',cap)}</tr><tr>${cell(5,L,'',cap)}</tr><tr>${cell(2,L,'',cap)}${cell(6,L,'',cap)}</tr></table>`};
 // plain table; columns listed in h come out blue (Hindi)
-const T=(cap,head,rows,h=[0])=>`<div class="scroll"><table><caption>${cap}</caption><thead><tr>${head.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead>${rows.map(r=>`<tr>${r.map((c,k)=>`<td>${h.includes(k)?`<i>${c}</i>`:c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const T=(cap,head,rows,h=[0])=>`<div class="scroll"><table><caption>${cap}</caption><thead><tr>${head.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead>${rows.map(r=>{const q=r.filter((c,k)=>!h.includes(k)&&c).map(st).join(', '),hc=h.filter(k=>r[k]),a=hc.map(k=>(hc.length>1?st(head[k])+' ':'')+st(r[k])).join(' · ');return `<tr${q&&a?` data-c="${at(cap)}" data-q="${at(q)}" data-a="${at(a)}"`:''}>${r.map((c,k)=>`<td>${h.includes(k)?`<i>${c}</i>`:c}</td>`).join('')}</tr>`}).join('')}</table></div>`;
 const P=t=>`<p>${t}</p>`;
 const X=rows=>T('In a sentence',['Hindi','English'],rows);
 
@@ -396,6 +411,103 @@ $('all').innerHTML=`<thead><tr>${cols.map(v=>`<th><span class="hi" lang="hi">${v
 rows('join',[['स् + त','स्त','sta','दोस्त, dost, friend'],['क् + य','क्य','kya','क्या, kya, what'],['म् + ह','म्ह','mha','तुम्हारा, tumhaara, your'],['न् + द','न्द','nda','हिन्दी, hindi, Hindi'],['च् + छ','च्छ','chchha','अच्छा, accha, good'],['त् + त','त्त','tta','कुत्ता, kutta, dog'],['प् + र','प्र','pra (र goes under)','प्यार and प्रेम, pyaar and prem, love'],['र् + म','र्म','rma (र goes on top)','गर्म, garm, hot'],['ट् + र','ट्र','Tra','ट्रेन, Tren, train'],['क् + ष','क्ष','ksha','कक्षा, kaksha, class'],['त् + र','त्र','tra','मित्र, mitra, friend'],['ज् + ञ','ज्ञ','gya','ज्ञान, gyaan, knowledge'],['श् + र','श्र','shra','श्री, shri, Mr']],[0,1]);
 rows('word',[['नाम','न + ा + म','naam','name'],['घर','घ + र','ghar','house'],['पानी','प + ा + न + ी','paani','water'],['किताब','क + ि + त + ा + ब','kitaab','book'],['लड़की','ल + ड़ + क + ी','laRki (ladki in the lessons)','girl'],['मैं','म + ै + ं','main','I'],['तू','त + ू','tu','you (very close)'],['वो','व + ो','vo','he, she, they'],['हम','ह + म','ham','we'],['तुम','त + ु + म','tum','you (casual)'],['आप','आ + प','aap','you (formal)'],['हूँ','ह + ू + ँ','hoon','am'],['नहीं','न + ह + ी + ं','nahin','no, not'],['नमस्ते','न + म + स् + त + े','namaste','hello']],[0,1]);
 };
+/* ---------- right / wrong icons ---------- */
+const ICON=ok=>ok?'<svg class="ic ok" viewBox="0 0 48 48" role="img" aria-label="Right"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 25l7 7 13-15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+ :'<svg class="ic no" viewBox="0 0 48 48" role="img" aria-label="Wrong"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 16l16 16M32 16 16 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
+const mini=ok=>ICON(ok).replace('class="ic','style="width:22px;height:22px" class="ic');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=id=>document.getElementById(id);
+
+/* ---------- flashcards: made from each lesson's own tables ---------- */
+const cardsOf=k=>{const t=document.createElement('template');t.innerHTML=L[k-1][2];return [...t.content.querySelectorAll('[data-q]')].map(e=>({c:e.dataset.c,q:e.dataset.q,a:e.dataset.a}))};
+let deck=[],seenC=0,flip=false,hiFirst=false,allC=0;
+const drawCard=()=>{const c=deck[0];
+  if(!c){$('fcx').textContent='';$('fcq').textContent='All done';$('fca').textContent='Reshuffle to go again';$('fs').textContent=`${allC} of ${allC}`;return}
+  $('fcx').textContent=c.c;$('fcq').textContent=hiFirst?c.a:c.q;$('fca').textContent=flip?(hiFirst?c.q:c.a):'Tap to see the answer';
+  $('fca').style.opacity=flip?1:.55;$('fs').textContent=`${Math.min(seenC+1,allC)} of ${allC}`};
+const startCards=k=>{const all=cardsOf(k);allC=all.length;
+  const reset=()=>{deck=mix(all);seenC=0;flip=false;drawCard()};
+  $('fc').onclick=()=>{flip=!flip;drawCard()};
+  $('fyes').onclick=()=>{if(!deck.length)return;deck.shift();seenC++;flip=false;drawCard()};
+  $('fno').onclick=()=>{if(!deck.length)return;deck.splice(Math.min(3,deck.length),0,deck.shift());flip=false;drawCard()};
+  $('fsh').onclick=reset;$('fdir').onclick=()=>{hiFirst=!hiFirst;$('fdir').textContent=hiFirst?'English first':'Hindi first';flip=false;drawCard()};
+  reset()};
+const CARDS=k=>`<header><nav><a href="#lesson-${k}">Back to lesson ${k}</a><a id="fs"></a></nav><h1>Flashcards</h1><p>${L[k-1][0]}</p></header><main><div class="game">
+<button class="card" id="fc"><small id="fcx"></small><span id="fcq"></span><b id="fca"></b></button>
+<div class="gb"><button id="fno">${mini(false)} Again</button><button id="fyes">${mini(true)} Got it</button></div>
+<div class="row"><button id="fsh">Reshuffle</button><button id="fdir">${hiFirst?'English first':'Hindi first'}</button></div></div></main>`;
+
+/* ---------- typed translation practice ---------- */
+// Everyday, talk-show style sentences per lesson: [English, answer]. In an answer, a/b means either word (English swaps sit
+// here, only on words the lesson is not testing), word? may be left out, and || starts another full way to say it.
+const SENT={
+2:[["Hi, how are you? (polite, to a man)","aap kaise hain"],["I'm fine.","main theek/fine hoon"],["We're friends.","ham dost/friends hain"],["Where are you? (to a friend)","tum kahaan ho"],["She's at home.","vo ghar/home par/pe hai || vo ghar/home mein hai"]],
+3:[["I'm not ready.","main taiyaar/ready nahin hoon"],["He's not here.","vo yahaan/here nahin hai"],["This is not my book.","ye meri kitaab/book nahin hai"],["We're not at home.","ham ghar/home par/pe nahin hain || ham ghar/home mein nahin hain"]],
+4:[["What is this?","ye kya hai"],["Who is he?","vo kaun hai"],["Where are you? (polite)","aap kahaan hain"],["Why are you sad? (to a friend, a man)","tum udaas/sad kyon ho"],["How much is this?","ye kitne ka hai"]],
+5:[["one girl","ek ladki"],["three girls","teen ladkiyaan"],["two boys","do ladke"],["two rooms","do kamre"],["four books","chaar kitaabein/kitaaben"]],
+6:[["He is very tall.","vo bahut lamba hai"],["She is very tall.","vo bahut lambi hai"],["This room is small.","ye kamra/room chhota hai"],["I'm happy.","main khush hoon"],["It's a big house.","ye bada ghar/house hai || vo bada ghar/house hai"]],
+7:[["What's your name? (polite)","aapka naam/name kya hai"],["My name is Madhu.","mera naam/name Madhu hai"],["This is my sister.","ye meri behen/sister hai"],["Where is your house? (to a friend)","tumhaara ghar/house kahaan hai"],["His brothers are here.","uske bhai/brothers yahaan hain"]],
+8:[["The book is on the table.","kitaab/book mez/table par/pe hai"],["He's in the room.","vo kamre mein hai"],["This is for the boys.","ye ladkon ke liye hai"],["I'm with a friend.","main dost/friend ke saath hoon"]],
+9:[["These are my friends.","ye mere dost/friends hain"],["Those boys are tall.","vo ladke/boys lambe hain"],["Who is in this room?","is kamre/room mein kaun hai"],["Whose are those books?","vo kitaabein/kitaaben/books kiski hain"]],
+10:[["Come with me. (to a friend)","mere saath chalo/aao"],["This is for you. (to a friend)","ye tumhaare liye hai"],["Talk to me. (to a friend)","mujhse baat/talk karo"],["Is this for me?","kya? ye mere liye hai"]],
+11:[["Tell me. (to a friend)","mujhe bataao || mujhko bataao"],["Give him water. (to a friend)","usko/use paani/water do"],["Give me tea. (to a friend)","mujhe/mujhko chai/tea do"],["Look at us. (to a friend)","hamein/hamko dekho"]],
+12:[["I want coffee.","mujhe coffee/kaafi chaahiye"],["What would you like? (polite)","aapko kya chaahiye"],["I don't want anything.","mujhe kuchh nahin chaahiye"],["She needs help.","usko/use madad/help chaahiye"]],
+13:[["I like this song.","mujhe ye gaana/song pasand hai"],["I'm hungry.","mujhe bhookh lagi hai"],["I don't know.","mujhe nahin pata || mujhe pata nahin hai?"],["Do you like Hindi? (polite)","kya? aapko hindi pasand hai"],["I think he's right.","mujhe lagta hai ki? vo sahi/right hai"]],
+14:[["I don't have time.","mere paas samay/time/vaqt nahin hai"],["Do you have a pen? (polite)","kya? aapke paas pen hai"],["I have one brother.","mera ek bhai/brother hai"],["We have a car.","hamaare paas gaadi/car hai"]],
+15:[["What do you do? (polite, to a man)","aap kya karte hain"],["I drink tea every day.","main roz/rozaana chai/tea peeta/peeti hoon"],["She lives in Delhi.","vo Dilli/Delhi mein rehti hai"],["I don't eat meat.","main maans/meat nahin khaata/khaati hoon?"],["We watch films every Sunday.","ham har/every Sunday/itvaar film/films/movies dekhte hain"]],
+16:[["What are you doing? (to a friend, a man)","tum kya kar rahe ho"],["I'm learning Hindi.","main hindi seekh raha/rahi hoon"],["It's raining.","baarish/rain ho rahi hai"],["I'm going home tomorrow.","main kal ghar/home jaa raha/rahi hoon"],["Wait, I'm coming! (to a friend)","ruko main aa raha/rahi hoon"]],
+17:[["Please sit here.","yahaan baithiye"],["Don't go. (to a friend)","mat jaao"],["Please speak slowly.","dheere/slowly boliye"],["Say it again. (to a friend)","phir se bolo"],["Come here. (to a friend)","yahaan aao || idhar aao"]],
+18:[["I can speak Hindi.","main hindi bol sakta/sakti hoon"],["Can you help me? (polite, to a man)","kya? aap meri madad/help kar sakte hain"],["He can't come.","vo nahin aa sakta hai?"],["Can we sit here?","kya? ham yahaan baith sakte hain"]],
+19:[["I want to go home.","main ghar/home jaana chaahta/chaahti hoon"],["What do you want to eat? (to a friend, a man)","tum kya khaana chaahte ho"],["I don't want to talk.","main baat/talk nahin karna chaahta/chaahti hoon?"],["She wants to learn Hindi.","vo hindi seekhna chaahti hai"]],
+20:[["Where were you? (to a friend, a man)","tum kahaan the"],["The food was really good.","khaana/food bahut accha tha"],["I was at home.","main ghar/home par/pe tha/thi || main ghar/home mein tha/thi"],["They were my friends.","vo mere dost/friends the"]],
+21:[["I used to live there.","main vahaan rehta tha || main vahaan rehti thi"],["We used to meet every day.","ham roz/rozaana milte the"],["She used to sing.","vo gaati thi || vo gaana gaati thi"],["As a kid, I used to watch a lot of TV.","bachpan/childhood mein main bahut TV dekhta tha || bachpan/childhood mein main bahut TV dekhti thi"]],
+22:[["I was sleeping.","main so raha tha || main so rahi thi"],["What were you doing? (to a friend, a man)","tum kya kar rahe the"],["It was raining.","baarish/rain ho rahi thi"],["We were talking about you. (to a friend)","ham tumhaare baare mein baat/talk kar rahe the || ham tumhaare baare mein baat/talk kar rahi theen"]],
+23:[["I went to Delhi yesterday.","main kal Dilli/Delhi gaya || main kal Dilli/Delhi gayi"],["He didn't come.","vo nahin aaya"],["When did you come? (to a friend, a man)","tum kab aaye"],["We got up late.","ham der se uthe"],["She sat down.","vo baith gayi || vo baithi"]],
+24:[["I watched a film.","maine film/movie dekhi"],["Did you eat? (polite)","kya? aapne khaana/food khaaya"],["She read the book.","usne kitaab/book padhi"],["I saw that girl.","maine us ladki ko dekha"]],
+25:[["What did you do? (to a friend)","tumne kya kiya"],["What happened?","kya hua"],["I drank tea.","maine chai/tea pee/pi"],["He gave me money.","usne mujhe paise/money diye"],["I took the book.","maine kitaab/book li/lee"]],
+26:[["Have you eaten? (polite)","kya? aapne khaana/food khaaya hai"],["I've seen this film.","maine ye film/movie dekhi hai"],["She has arrived.","vo aa gayi hai || vo pahunch gayi hai"],["I had come here before.","main pehle yahaan aaya tha || main pehle yahaan aayi thi"]],
+27:[["I'll come tomorrow.","main kal aaoonga || main kal aaoongi"],["We'll meet again.","ham phir milenge"],["When will you go? (to a friend, a man)","tum kab jaaoge"],["It'll be fun.","maza/mazaa/fun aayega"],["He won't say anything.","vo kuchh nahin bolega"]],
+28:[["Shall we go?","chalein"],["May I come in?","kya? main andar aaoon"],["What should we do?","ham kya karein"],["Maybe he'll come.","shaayad/maybe vo aaye"]],
+29:[["If you come, I'll cook. (to a friend)","agar tum aaoge/aaogi to main khaana/food banaaoonga/banaaoongi"],["If it rains, we won't go.","agar baarish/rain hogi to ham nahin jaayenge"],["If I had known, I would have told you.","agar main jaanta to main? bata deta || agar main jaanti to main? bata deti"]],
+30:[["She must be sleeping.","vo so rahi hogi"],["He must be at home.","vo ghar/home par/pe hoga || vo ghar/home mein hoga"],["You must be tired. (polite, to a woman)","aap thak gayi hongi"],["They must have arrived.","vo pahunch gaye honge"]],
+31:[["I have to go.","mujhe jaana hai"],["I have to work tomorrow.","mujhe kal kaam/work karna hai"],["You don't have to do anything. (to a friend)","tumhein kuchh nahin karna hai?"],["I had to go.","mujhe jaana pada"],["We'll have to wait.","hamein intezaar/wait karna padega"]],
+32:[["You should sleep. (to a friend)","tumhein sona chaahiye"],["What should we do?","hamein kya karna chaahiye"],["I should have called.","mujhe phone/call karna chaahiye tha"],["You shouldn't do this. (polite)","aapko ye nahin karna chaahiye"]],
+33:[["I've already eaten.","main khaa chuka hoon || main khaa chuki hoon || main khaana khaa chuka hoon || main khaana khaa chuki hoon"],["He has already left.","vo jaa chuka hai"],["I've already seen this film.","main ye film/movie dekh chuka hoon || main ye film/movie dekh chuki hoon"]],
+34:[["Sit down. (to a friend)","baith jaao"],["Tell me. (to a friend)","mujhe bata do"],["Close the door. (to a friend)","darvaaza/door band kar do"],["He fell asleep.","vo so gaya"],["I finished the work.","maine kaam/work kar liya || maine kaam/work khatam kar liya"]],
+35:[["Call when you get home. (to a friend)","ghar/home jaakar phone/call karo || ghar/home pahunchkar phone/call karo"],["I'll eat and then go.","main khaakar jaaoonga || main khaakar jaaoongi"],["She was happy to hear this.","ye sunkar vo khush hui"],["Finish the work and come. (to a friend)","kaam/work karke aao || kaam/work khatam karke aao"]],
+36:[["It started raining.","baarish/rain hone lagi"],["Let me sleep. (to a friend)","mujhe sone do"],["She started laughing.","vo hansne lagi"],["Let him go. (to a friend)","usko/use jaane do"]],
+37:[["Take care of yourself. (to a friend)","apna khayaal/dhyaan rakhna || apna khayaal/dhyaan rakho"],["Write your name. (to a friend)","apna naam/name likho"],["I'll do it myself.","main khud karoonga || main khud karoongi || main ye khud karoonga || main ye khud karoongi"],["He drives his own car.","vo apni gaadi/car chalaata hai"]],
+38:[["This is better than that.","ye usse accha/behtar hai"],["She's the tallest.","vo sabse lambi hai"],["I like tea more than coffee.","mujhe chai/tea coffee se zyaada pasand hai"],["He's taller than me.","vo mujhse lamba hai"]],
+39:[["The boy standing there is my brother.","jo ladka/boy vahaan khada hai vo mera bhai/brother hai"],["When he came, I was sleeping.","jab vo aaya tab? main so raha tha || jab vo aaya tab? main so rahi thi"],["Take as much as you need. (to a friend)","jitna chaahiye utna lo"]],
+40:[["I got my hair cut.","maine baal/hair katvaaye"],["Teach me Hindi. (to a friend)","mujhe hindi sikhaao"],["Show me your house. (to a friend)","mujhe apna ghar/house dikhaao"],["Hindi is spoken here.","yahaan hindi boli jaati hai"]]
+};
+
+// spelling forgiveness: aa = a, ee = i, oo = u, w = v, doubled letters, chh = ch, and common spellings of the same word
+const SAME={yeh:'ye',yah:'ye',voh:'vo',vah:'vo',hum:'ham',mai:'main',me:'mein',nahi:'nahin',nai:'nahin',hu:'hun',pe:'pe'};
+const nz=w=>{w=w.toLowerCase().replace(/[^a-z]/g,'').replace(/w/g,'v').replace(/q/g,'k').replace(/ee/g,'i').replace(/oo/g,'u').replace(/(.)\1+/g,'$1').replace(/chh/g,'ch');return SAME[w]||w};
+// answer format: words split by spaces; a/b = either word (English swaps live here); word? = may be left out; || = a whole other way to say it
+const ways=s=>s.split('||').map(v=>v.trim().split(/\s+/).map(t=>{const o=t.endsWith('?');t=t.replace(/\?$/,'');return {o,f:t.split('/'),n:new Set(t.split('/').map(nz))}}));
+const fits=(u,w,i=0,j=0)=>j==w.length?i==u.length:(w[j].o&&fits(u,w,i,j+1))||(i<u.length&&w[j].n.has(u[i])&&fits(u,w,i+1,j+1));
+const check=(typed,spec)=>{const u=typed.replace(/[^A-Za-z\s]/g,' ').trim().split(/\s+/).filter(Boolean).map(nz);return ways(spec).some(w=>fits(u,w))};
+{ // self-check: the matcher must take spelling variants and English swaps, and refuse wrong grammar
+  const t=[['main ghar/home jaa raha/rahi hoon','Mai home ja rahi hun',true],['ye meri kitaab/book nahin hai','yeh meri book nahi hai.',true],['main ghar/home jaa raha/rahi hoon','main ghar ja rahi hai',false],['kya? aap kaise hain','aap kaise hain?',true],['vo so raha tha || vo so rahi thi','vo so raha thi',false]];
+  for(const [s,u,want] of t)if(check(u,s)!==want)console.error('translation check broke on',u)}
+// English words that appear as swaps, kept out of the shown answer
+const ENG=new Set('home fine ready here book sad friends table friend room water tea coffee help song right time car meat every movies films rain slowly door work food money childhood maybe call fun wait hair house brother brothers sister name boy boys books delhi sunday'.split(' '));
+let qs=[],qi=0,doneT=false;
+const drawT=()=>{const q=qs[qi];doneT=false;$('ts').textContent=`${qi+1} of ${qs.length}`;$('tq').textContent=q[0];$('ti').value='';$('tr').innerHTML='';$('th').textContent=''};
+const startSay=k=>{const all=SENT[k]||[];
+  const reset=()=>{qs=mix(all);qi=0;drawT();$('ti').focus()};
+  $('tf').onsubmit=e=>{e.preventDefault();if(!$('ti').value.trim())return;const ok=check($('ti').value,qs[qi][1]);$('tr').innerHTML=ICON(ok);if(ok){doneT=true;$('tn').focus()}};
+  $('tans').onclick=()=>{$('th').innerHTML=ways(qs[qi][1]).map(w=>w.map(t=>{const h=t.f.filter(x=>!ENG.has(x));return (h.length?h:t.f).join(' / ')+(t.o?'?':'')}).join(' ')).join('<br>')};
+  $('tn').onclick=()=>{qi=(qi+1)%qs.length;if(!qi)qs=mix(all);drawT();$('ti').focus()};
+  $('tsh').onclick=reset;reset()};
+const SAY=k=>`<header><nav><a href="#lesson-${k}">Back to lesson ${k}</a><a id="ts"></a></nav><h1>Translate</h1><p>${L[k-1][0]}</p></header><main><div class="game">
+<p class="tq" id="tq"></p><form id="tf"><input id="ti" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Type it in Hindi"><button id="tc">Check</button></form>
+<div id="tr" aria-live="polite"></div><p id="th"></p>
+<div class="row"><button id="tans">Show answer</button><button id="tn">Next</button><button id="tsh">Reshuffle</button></div>
+<p class="note">Type in English letters. Don’t know a word that isn’t what this lesson teaches? Type it in English.</p></div></main>`;
+
 /* ---------- gender game ---------- */
 const W=`ladka boy m|kamra room m|ghar house m|paani water m|aadmi man m|haathi elephant m|darvaaza door m|kapda cloth m|joota shoe m|kutta dog m|ghoda horse m|din day m|saal year m|mahina month m|samay time m|khaana food m|doodh milk m|dahi yogurt m|ghee ghee m|chaaval rice m|phal fruit m|kela banana m|aam mango m|seb apple m|aaloo potato m|namak salt m|paisa money m|kaam work m|desh country m|shahar city m|gaanv village m|baazaar market m|pankha fan m|sapna dream m|dil heart m|haath hand m|pair foot m|sar head m|kaan ear m|daant tooth m|pet stomach m|phool flower m|ped tree m|patta leaf m|pahaad mountain m|suraj sun m|chaand moon m|aasmaan sky m|baadal cloud m|akhbaar newspaper m|sawaal question m|javaab answer m|naam name m|rang colour m|gaana song m|tyohaar festival m|kaagaz paper m|chashma glasses m|taala lock m|bistar bed m|takiya pillow m|moti pearl m|ladki girl f|aurat woman f|kitaab book f|chai tea f|roti flatbread f|sabzi vegetable f|daal lentils f|cheeni sugar f|mithaai sweets f|kursi chair f|mez table f|khidki window f|deevaar wall f|chhat roof f|gaadi car f|bas bus f|saikil bicycle f|sadak road f|nadi river f|baarish rain f|hava wind f|dhoop sunshine f|raat night f|subah morning f|shaam evening f|duniya world f|zindagi life f|baat talk, matter f|aavaaz voice f|bhaasha language f|kahaani story f|tasveer picture f|cheez thing f|ghadi watch, clock f|chaabi key f|botal bottle f|thaali plate f|kameez shirt f|saadi sari f|topi cap, hat f|aankh eye f|naak nose f|ungli finger f|dukaan shop f|dava medicine f|neend sleep f|bhookh hunger f|yaad memory f|khushi happiness f|galti mistake f|madad help f|jagah place f|umar age f|chhutti holiday f|naukri job f|kalam pen f|aag fire f|barf ice, snow f`.split('|').map(x=>{const p=x.split(' ');return [p[0],p.slice(1,-1).join(' '),p.at(-1)]});
 const GAME=`<header><nav><a href="#contents">All lessons</a></nav><h1>Gender game</h1><p>Is the word masculine or feminine? <span class="kb">Press M or F, then Enter for the next word.</span></p></header><main><div class="game"><p class="gs" id="gs"></p><p class="gw" id="gw"></p><p class="ge" id="ge"></p><div class="gb"><button id="bm">Masculine</button><button id="bf">Feminine</button></div><p id="gr" aria-live="polite"></p><button id="gn">Next word</button></div></main>`;
@@ -411,7 +523,7 @@ const nextWord=()=>{if(!q.length)q=W.map((_,i)=>i).sort(()=>Math.random()-.5);cu
 const answer=g=>{if(done)return;done=true;seen++;const ok=g==cur[2],$=id=>document.getElementById(id);
   if(ok){right++;streak++}else{streak=0;q.splice(3,0,W.indexOf(cur))}
   for(const b of [$('bm'),$('bf')])b.disabled=true;$(cur[2]=='m'?'bm':'bf').className='on';
-  $('gr').innerHTML=`<b>${ok?'Right.':'Not quite, it is '+(cur[2]=='m'?'masculine.':'feminine.')}</b> ${tip(cur)}<br>You say <i>${cur[2]=='m'?'accha':'acchi'} ${cur[0]}</i>, a good ${cur[1].split(',')[0]}.`;
+  $('gr').innerHTML=`${ICON(ok)}<br>${tip(cur)}<br>You say <i>${cur[2]=='m'?'accha':'acchi'} ${cur[0]}</i>, a good ${cur[1].split(',')[0]}.`;
   $('gn').hidden=false;$('gn').focus();
   $('gs').textContent=`${right} right out of ${seen}${streak>2?`, ${streak} in a row`:''}`};
 const startGame=()=>{const $=id=>document.getElementById(id);$('bm').onclick=()=>answer('m');$('bf').onclick=()=>answer('f');$('gn').onclick=nextWord;nextWord()};
@@ -423,7 +535,9 @@ const HOME=`<header><h1>Hindi lessons</h1><p>40 lessons, three a week, 14 weeks.
 const link=k=>k<1?'<a href="#spelling">Back to the spelling</a>':k>L.length?'<span></span>':`<a href="#lesson-${k}">${k}. ${L[k-1][0]}</a>`;
 const show=()=>{
   const h=location.hash.slice(1),k=+(h.match(/^lesson-(\d+)$/)||[])[1],l=L[k-1],app=document.getElementById('app');
-  if(l)app.innerHTML=`<header><nav><a href="#contents">All lessons</a><a class="at">Lesson ${k}, week ${Math.ceil(k/3)}</a></nav><h1>${l[0]}</h1><p><i>${l[1]}</i></p></header><main>${l[2]}<footer><nav>${link(k-1)}${link(k+1)}</nav></footer></main>`;
+  if(l)app.innerHTML=`<header><nav><a href="#contents">All lessons</a><a class="at">Lesson ${k}, week ${Math.ceil(k/3)}</a></nav><h1>${l[0]}</h1><p><i>${l[1]}</i></p><nav class="prac"><a href="#cards-${k}">Flashcards</a>${SENT[k]?`<a href="#say-${k}">Translate</a>`:''}</nav></header><main>${l[2]}<footer><nav>${link(k-1)}${link(k+1)}</nav></footer></main>`;
+  else if(/^cards-\d+$/.test(h)&&L[+h.slice(6)-1]){app.innerHTML=CARDS(+h.slice(6));startCards(+h.slice(6))}
+  else if(/^say-\d+$/.test(h)&&SENT[+h.slice(4)]){app.innerHTML=SAY(+h.slice(4));startSay(+h.slice(4))}
   else if(h=='gender'){app.innerHTML=GAME;startGame()}
   else if(h=='letters'){app.innerHTML=document.getElementById('letters').innerHTML;fillLetters()}
   else if(h=='spelling')app.innerHTML=`<header><nav><a href="#contents">All lessons</a></nav><h1>How to read the spelling</h1></header><main>${SPELL}<footer><nav><span></span>${link(1)}</nav></footer></main>`;
