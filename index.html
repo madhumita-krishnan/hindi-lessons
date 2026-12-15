@@ -115,7 +115,7 @@ button:disabled{cursor:default;opacity:.55}button.on{background:var(--hi);color:
 {
 /* ---------- table builders ---------- */
 // Box order: I, tu, he/she | we, tum, aap, they
-const WHO=['I','you (very close)','he / she','we','you (casual)','you (formal)','they'];
+const WHO=['I','you (very close)','he / she / it','we','you (casual)','you (formal)','they'];
 const S=['main','tu','vo','ham','tum','aap','vo'];
 const KO=['mujhe','tujhe','usko','hamein','tumhein','aapko','unko'];
 const NE=['maine','toone','usne','hamne','tumne','aapne','unhonne'];
@@ -144,7 +144,9 @@ const UNITS=[
 ['Pronouns','main, tum, aap, vo',
  P('These boxes are the shape of nearly every table in the course. One person sits on the left, more than one on the right. <i>tum</i> and <i>aap</i> sit on the right because they take the plural verb, even when you are talking to one person.')+
  G('Who is who',S)+
- P('Hindi has one word, <i>vo</i>, for he, she, it and they. The verb shows which one you mean, and the verb also shows gender. That is why later tables have an <b>m</b> line for men and an <b>f</b> line for women in every box, including “I”. Use the line that matches the person doing the action. A mixed group uses <b>m</b>.')+
+ P('Hindi has one word, <i>vo</i>, for he, she, it and they. The verb shows which one you mean, and the verb also shows gender. That is why later tables have an <b>m</b> line for men and masculine things, and an <b>f</b> line for women and feminine things, in every box, including “I”. Use the line that matches the person doing the action. A mixed group uses <b>m</b>.')+
+ P('“It” is <i>vo</i> too, or <i>ye</i> for something right here. Hindi has no neutral gender, so “it” takes the gender of the thing it stands for. When “it” stands for nothing in particular, as with the weather, Hindi leaves it out.')+
+ T('Saying “it”',['Hindi','English'],[['vo bada hai','It is big (a house, <i>ghar</i>, is masculine)'],['vo badi hai','It is big (a car, <i>gaadi</i>, is feminine)'],['ye kya hai?','What is it? What is this?'],['baarish ho rahi hai','It is raining (word for word, rain is happening)'],['accha hai','It is good'],['der ho gayi','It is late']])+
  T('Three ways to say you',['Hindi','Use it with'],[['tu','A partner, a very close friend, a small child, God. It sounds rude to anyone else.'],['tum','Friends, siblings, people your age or younger.'],['aap','Elders, strangers, anyone at work. When unsure, use this one.']])+
  T('Other words you will hear',['Hindi','English'],[['ye','this one, he, she or they, when the person is right here'],['vo log','they, said clearly as “those people”'],['ve','they, in books and formal writing']])],
 ['To be (I am)','main hoon',
